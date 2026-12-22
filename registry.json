@@ -291,6 +291,56 @@
       }
     },
     {
+      "name": "decision-fork",
+      "type": "registry:component",
+      "title": "Decision Fork",
+      "description": "One question that can go two or three ways, with what follows from each path shown before the user picks. Returns the chosen path, or that the user is unsure. Category: Collect.",
+      "categories": [
+        "collect"
+      ],
+      "dependencies": [
+        "zod",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "https://animate-ui.com/r/primitives-texts-sliding-number.json",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/genui/decision-fork/decision-fork.tsx",
+          "type": "registry:component",
+          "target": "components/genui/decision-fork.tsx"
+        },
+        {
+          "path": "registry/genui/decision-fork/decision-fork.schema.ts",
+          "type": "registry:lib",
+          "target": "components/genui/decision-fork.schema.ts"
+        },
+        {
+          "path": "src/components/genui/surface.tsx",
+          "type": "registry:ui",
+          "target": "components/genui/surface.tsx"
+        },
+        {
+          "path": "src/components/genui/genui-motion.tsx",
+          "type": "registry:ui",
+          "target": "components/genui/genui-motion.tsx"
+        },
+        {
+          "path": "src/components/genui/hint.tsx",
+          "type": "registry:ui",
+          "target": "components/genui/hint.tsx"
+        }
+      ],
+      "meta": {
+        "level": "pattern"
+      }
+    },
+    {
       "name": "follow-up-chips",
       "type": "registry:component",
       "title": "Follow-up Chips",
@@ -507,6 +557,101 @@
           "path": "src/components/genui/locale.ts",
           "type": "registry:ui",
           "target": "components/genui/locale.ts"
+        }
+      ],
+      "meta": {
+        "level": "pattern"
+      }
+    },
+    {
+      "name": "source-comparison",
+      "type": "registry:component",
+      "title": "Source Comparison",
+      "description": "Two or three sources that disagree on one point, quoted side by side with the clashing words marked and what each one means. Display-only. Category: Transparency.",
+      "categories": [
+        "transparency"
+      ],
+      "dependencies": [
+        "zod",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://animate-ui.com/r/primitives-texts-sliding-number.json",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/genui/source-comparison/source-comparison.tsx",
+          "type": "registry:component",
+          "target": "components/genui/source-comparison.tsx"
+        },
+        {
+          "path": "registry/genui/source-comparison/source-comparison.schema.ts",
+          "type": "registry:lib",
+          "target": "components/genui/source-comparison.schema.ts"
+        },
+        {
+          "path": "registry/genui/source-comparison/source-comparison-utils.ts",
+          "type": "registry:lib",
+          "target": "components/genui/source-comparison-utils.ts"
+        },
+        {
+          "path": "src/components/genui/surface.tsx",
+          "type": "registry:ui",
+          "target": "components/genui/surface.tsx"
+        },
+        {
+          "path": "src/components/genui/genui-motion.tsx",
+          "type": "registry:ui",
+          "target": "components/genui/genui-motion.tsx"
+        },
+        {
+          "path": "src/components/genui/locale.ts",
+          "type": "registry:ui",
+          "target": "components/genui/locale.ts"
+        }
+      ],
+      "meta": {
+        "level": "pattern"
+      }
+    },
+    {
+      "name": "evidence-trail",
+      "type": "registry:component",
+      "title": "Evidence Trail",
+      "description": "A chain of steps marked by what the evidence shows: it happened, it did not, or nobody knows, with the source behind each. Display-only. Category: Transparency.",
+      "categories": [
+        "transparency"
+      ],
+      "dependencies": [
+        "zod",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://animate-ui.com/r/primitives-texts-sliding-number.json",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/genui/evidence-trail/evidence-trail.tsx",
+          "type": "registry:component",
+          "target": "components/genui/evidence-trail.tsx"
+        },
+        {
+          "path": "registry/genui/evidence-trail/evidence-trail.schema.ts",
+          "type": "registry:lib",
+          "target": "components/genui/evidence-trail.schema.ts"
+        },
+        {
+          "path": "src/components/genui/surface.tsx",
+          "type": "registry:ui",
+          "target": "components/genui/surface.tsx"
+        },
+        {
+          "path": "src/components/genui/genui-motion.tsx",
+          "type": "registry:ui",
+          "target": "components/genui/genui-motion.tsx"
         }
       ],
       "meta": {
@@ -2147,6 +2292,72 @@
           "brand": "#f2f2f2",
           "brand-foreground": "#0e0e0e"
         }
+      }
+    },
+    {
+      "name": "what-if-simulator",
+      "type": "registry:component",
+      "title": "What-if Simulator",
+      "description": "One case and the rule applied to it. The user changes a fact, the card runs the rule again, and the user can say whether the outcome is right. Category: Tools.",
+      "categories": [
+        "tools"
+      ],
+      "dependencies": [
+        "zod",
+        "lucide-react",
+        "motion",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "https://animate-ui.com/r/primitives-texts-sliding-number.json",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/genui/what-if-simulator/what-if-simulator.tsx",
+          "type": "registry:component",
+          "target": "components/genui/what-if-simulator.tsx"
+        },
+        {
+          "path": "registry/genui/what-if-simulator/what-if-simulator.schema.ts",
+          "type": "registry:lib",
+          "target": "components/genui/what-if-simulator.schema.ts"
+        },
+        {
+          "path": "registry/genui/what-if-simulator/what-if-simulator-utils.ts",
+          "type": "registry:lib",
+          "target": "components/genui/what-if-simulator-utils.ts"
+        },
+        {
+          "path": "src/components/genui/surface.tsx",
+          "type": "registry:ui",
+          "target": "components/genui/surface.tsx"
+        },
+        {
+          "path": "src/components/genui/genui-motion.tsx",
+          "type": "registry:ui",
+          "target": "components/genui/genui-motion.tsx"
+        },
+        {
+          "path": "src/components/genui/hint.tsx",
+          "type": "registry:ui",
+          "target": "components/genui/hint.tsx"
+        },
+        {
+          "path": "src/components/genui/segmented.tsx",
+          "type": "registry:ui",
+          "target": "components/genui/segmented.tsx"
+        },
+        {
+          "path": "src/components/genui/locale.ts",
+          "type": "registry:ui",
+          "target": "components/genui/locale.ts"
+        }
+      ],
+      "meta": {
+        "level": "pattern"
       }
     },
     {
@@ -5227,6 +5438,66 @@
           "target": "components/genui/hint.tsx"
         }
       ]
+    },
+    {
+      "name": "horizontal-timeline",
+      "type": "registry:component",
+      "title": "Horizontal Timeline",
+      "description": "Two to six dated events on a horizontal axis with the time between them, and optionally a period counted from one event to a deadline. The card works out the deadline and whether the last event was on time; the user can move the start to see the outcome change, or confirm which event starts the period. Category: Explore.",
+      "categories": [
+        "explore"
+      ],
+      "dependencies": [
+        "zod",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "https://animate-ui.com/r/primitives-texts-sliding-number.json",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/genui/horizontal-timeline/horizontal-timeline.tsx",
+          "type": "registry:component",
+          "target": "components/genui/horizontal-timeline.tsx"
+        },
+        {
+          "path": "registry/genui/horizontal-timeline/horizontal-timeline.schema.ts",
+          "type": "registry:lib",
+          "target": "components/genui/horizontal-timeline.schema.ts"
+        },
+        {
+          "path": "registry/genui/horizontal-timeline/horizontal-timeline-utils.ts",
+          "type": "registry:lib",
+          "target": "components/genui/horizontal-timeline-utils.ts"
+        },
+        {
+          "path": "src/components/genui/surface.tsx",
+          "type": "registry:ui",
+          "target": "components/genui/surface.tsx"
+        },
+        {
+          "path": "src/components/genui/genui-motion.tsx",
+          "type": "registry:ui",
+          "target": "components/genui/genui-motion.tsx"
+        },
+        {
+          "path": "src/components/genui/hint.tsx",
+          "type": "registry:ui",
+          "target": "components/genui/hint.tsx"
+        },
+        {
+          "path": "src/components/genui/locale.ts",
+          "type": "registry:ui",
+          "target": "components/genui/locale.ts"
+        }
+      ],
+      "meta": {
+        "level": "pattern"
+      }
     },
     {
       "name": "price-details",
