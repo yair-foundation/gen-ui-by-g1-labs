@@ -17,15 +17,15 @@ export const decisionPathSchema = z.object({
     .describe("The path in 1 to 4 words, e.g. 'By household'."),
   meaning: z
     .string()
-    .max(90)
+    .max(180)
     .optional()
-    .describe("What choosing it means, in one plain sentence."),
+    .describe("What choosing it means, in one plain sentence. At most 15 words."),
   effects: z
-    .array(z.string().min(1).max(80))
+    .array(z.string().min(1).max(160))
     .min(1)
     .max(3)
     .describe(
-      "What follows from this path, one fact each. Cover the same points in the same order on every path. Numbers and names are DATA-BOUND.",
+      "What follows from this path, one fact each, at most 12 words per fact. Cover the same points in the same order on every path. Numbers and names are DATA-BOUND.",
     ),
   outcome: z
     .object({
@@ -33,7 +33,7 @@ export const decisionPathSchema = z.object({
         .string()
         .min(1)
         .max(24)
-        .describe("The result for the case at hand, e.g. 'Refund due'."),
+        .describe("The result for the case at hand, in 1 or 2 words, e.g. 'Refund due'."),
       tone: z
         .enum(["success", "warning", "destructive", "info"])
         .default("info")
@@ -51,14 +51,14 @@ export const decisionForkSchema = z
       .string()
       .max(60)
       .describe(
-        "What the decision is about, e.g. 'One discount per customer'.",
+        "What the decision is about, in at most 6 words, e.g. 'One discount per customer'.",
       ),
     question: z
       .string()
       .min(1)
-      .max(90)
+      .max(180)
       .describe(
-        "The question that splits the paths, neutral, e.g. 'Who counts as one customer?'",
+        "The question that splits the paths, neutral, e.g. 'Who counts as one customer?' At most 15 words.",
       ),
     paths: z
       .array(decisionPathSchema)

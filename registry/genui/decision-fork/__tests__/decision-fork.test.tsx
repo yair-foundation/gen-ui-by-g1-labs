@@ -22,6 +22,17 @@ describe("decision fork schema", () => {
     for (const s of Object.values(scenarios))
       assert.deepEqual(paths(s.data), [])
   })
+  it("takes a meaning as long as models write it", () => {
+    // A sentence a model wrote: 97 characters.
+    const meaning =
+      "A warning that reached the customer's device counts as knowing, even if nobody shows it was read."
+    const [a, b] = knew.paths
+    assert.deepEqual(paths({ ...knew, paths: [{ ...a, meaning }, b] }), [])
+    assert.deepEqual(
+      paths({ ...knew, paths: [{ ...a, meaning: "x".repeat(181) }, b] }),
+      ["paths.0.meaning"],
+    )
+  })
   it("needs two paths with their own ids", () => {
     const [a, b] = knew.paths
     assert.deepEqual(paths({ ...knew, paths: [a] }), ["paths"])

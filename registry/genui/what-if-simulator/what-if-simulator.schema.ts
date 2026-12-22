@@ -18,7 +18,7 @@ export const whatIfFactSchema = z.object({
     .string()
     .min(1)
     .max(44)
-    .describe("The fact, as a statement, e.g. 'Someone was home'."),
+    .describe("The fact, as a statement of at most 5 words, e.g. 'Someone was home'."),
   type: z
     .enum(["yes-no", "number", "choice"])
     .describe("How the user changes it."),
@@ -30,7 +30,7 @@ export const whatIfFactSchema = z.object({
     .min(2)
     .max(4)
     .optional()
-    .describe("Required for 'choice'."),
+    .describe("Required for 'choice'. 1 or 2 words each."),
   min: z.number().optional().describe("Required for 'number'."),
   max: z.number().optional().describe("Required for 'number'."),
   step: z.number().positive().optional().describe("For 'number'. Default 1."),
@@ -38,7 +38,7 @@ export const whatIfFactSchema = z.object({
     .string()
     .max(12)
     .optional()
-    .describe("For 'number', e.g. 'days'. Written after the number."),
+    .describe("For 'number', one word, e.g. 'days'. Written after the number."),
 })
 
 export const whatIfConditionSchema = z.object({
@@ -52,9 +52,9 @@ export const whatIfConditionSchema = z.object({
 const because = z
   .string()
   .min(1)
-  .max(110)
+  .max(220)
   .describe(
-    "Why the rule lands here, in one sentence. Name no number or value the user can change: the sentence stays the same when they do.",
+    "Why the rule lands here, in one sentence. Name no number or value the user can change: the sentence stays the same when they do. At most 18 words.",
   )
 
 export const whatIfCheckSchema = z.object({
@@ -69,7 +69,7 @@ export const whatIfCheckSchema = z.object({
 
 export const whatIfOutcomeSchema = z.object({
   id: z.string().min(1).describe("Stable identifier. Returned in the result."),
-  label: z.string().min(1).max(24).describe("e.g. 'On time'."),
+  label: z.string().min(1).max(24).describe("In 1 or 2 words, e.g. 'On time'."),
   tone: z
     .enum(["success", "warning", "destructive", "info"])
     .default("info")
@@ -81,12 +81,12 @@ export const whatIfSimulatorSchema = z
     title: z
       .string()
       .max(60)
-      .describe("The case, e.g. 'Leah's holiday home claim'."),
+      .describe("The case, in at most 6 words, e.g. 'Leah's holiday home claim'."),
     rule: z
       .string()
-      .max(90)
+      .max(180)
       .describe(
-        "The rule being tested, in one plain sentence, e.g. 'Count 30 days from the discovery, unless they could have known.'",
+        "The rule being tested, in one plain sentence of at most 15 words, e.g. 'Count 30 days from the discovery, unless they could have known.'",
       ),
     mode: z
       .enum(["explore", "check"])

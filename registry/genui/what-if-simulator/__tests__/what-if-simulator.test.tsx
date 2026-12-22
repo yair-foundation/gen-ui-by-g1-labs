@@ -25,6 +25,24 @@ const refund = scenarios.refund.data as WhatIfSimulatorInput
 const render = (props: WhatIfSimulatorProps) =>
   renderToStaticMarkup(<WhatIfSimulator {...props} />)
 
+describe("rule length", () => {
+  const ok = (rule: string) =>
+    whatIfSimulatorSchema.safeParse({ ...claim, rule }).success
+  it("takes a rule as long as models write it", () => {
+    // Rules models wrote: 108 to 133 characters.
+    for (const rule of [
+      "Count 30 days from when the customer saw the damage, unless someone was home, then from when the pipe burst.",
+      "Count 30 days from the day the customer saw the damage, unless someone was home when it burst, then count from the burst.",
+      "Count 30 days from the day the customer saw the damage, unless someone was home when the pipe burst, then count from the burst.",
+      "The 30 days count from the day the customer saw the damage, unless someone was home when it happened, then from the day of the burst.",
+    ])
+      assert.ok(ok(rule), `${rule.length} characters`)
+  })
+  it("still stops a paragraph", () => {
+    assert.equal(ok("x".repeat(181)), false)
+  })
+})
+
 describe("holds", () => {
   const facts = { yes: true, n: 30, pick: "Read" }
   it("compares each kind of fact", () => {

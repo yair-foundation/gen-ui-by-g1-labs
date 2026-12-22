@@ -36,10 +36,10 @@ export const evidenceStepSchema = z.object({
     ),
   detail: z
     .string()
-    .max(80)
+    .max(160)
     .optional()
     .describe(
-      "One short fact: the time it happened, or why it can't be known, e.g. 'The app doesn't record opens'.",
+      "One short fact: the time it happened, or why it can't be known, e.g. 'The app doesn't record opens'. At most 12 words.",
     ),
   source: evidenceSourceSchema
     .optional()
@@ -51,13 +51,13 @@ export const evidenceTrailSchema = z
     title: z
       .string()
       .max(60)
-      .describe("What the evidence is about, e.g. 'The leak alert'."),
+      .describe("What the evidence is about, in at most 6 words, e.g. 'The leak alert'."),
     question: z
       .string()
       .max(90)
       .optional()
       .describe(
-        "What the chain should answer, e.g. 'Did Leah know before February 20?'",
+        "What the chain should answer, e.g. 'Did Leah know before February 20?' At most 10 words.",
       ),
     steps: z
       .array(evidenceStepSchema)
@@ -68,9 +68,9 @@ export const evidenceTrailSchema = z
       ),
     finding: z
       .string()
-      .max(140)
+      .max(280)
       .describe(
-        "What can be said and what can't, no stronger than the weakest step, e.g. 'The alert reached her phone. Nothing shows she read it.'",
+        "What can be said and what can't, no stronger than the weakest step, e.g. 'The alert reached her phone. Nothing shows she read it.' At most 22 words.",
       ),
   })
   .superRefine((v, ctx) => {
