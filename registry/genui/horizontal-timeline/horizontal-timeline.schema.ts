@@ -26,10 +26,10 @@ export const horizontalTimelineEventSchema = z.object({
     .describe("What happened, in 1 to 3 words, e.g. 'Pipe burst'."),
   detail: z
     .string()
-    .max(60)
+    .max(120)
     .optional()
     .describe(
-      "One short fact shown under the label, only when the user needs it.",
+      "One short fact shown under the label, only when the user needs it. At most 10 words.",
     ),
 })
 
@@ -64,7 +64,7 @@ export const horizontalTimelineSchema = z
     title: z
       .string()
       .max(60)
-      .describe("What the events belong to, e.g. 'Holiday home claim'."),
+      .describe("What the events belong to, in at most 6 words, e.g. 'Holiday home claim'."),
     mode: z
       .enum(["show", "explore", "decide"])
       .default("show")
@@ -73,10 +73,10 @@ export const horizontalTimelineSchema = z
       ),
     question: z
       .string()
-      .max(90)
+      .max(180)
       .optional()
       .describe(
-        "Required in mode 'decide': the question to the user, e.g. 'Where should the 30 days begin?'",
+        "Required in mode 'decide': the question to the user, e.g. 'Where should the 30 days begin?' At most 15 words.",
       ),
     rule: horizontalTimelineRuleSchema
       .optional()

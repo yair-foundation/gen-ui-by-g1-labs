@@ -40,21 +40,21 @@ export const comparedSourceSchema = z.object({
     .min(1)
     .max(320)
     .describe(
-      "DATA-BOUND. The passage, word for word. One or two sentences: only the part that disagrees.",
+      "DATA-BOUND. The passage, word for word. One or two sentences, at most 35 words: only the part that disagrees.",
     ),
   phrases: z
     .array(z.string().min(1).max(80))
     .min(1)
     .max(3)
     .describe(
-      "The words in this quote that clash with the other sources, copied exactly from `quote`, e.g. ['date of loss'].",
+      "The words in this quote that clash with the other sources, copied exactly from `quote`, at most 8 words each, e.g. ['date of loss'].",
     ),
   reading: z
     .string()
     .min(1)
-    .max(60)
+    .max(120)
     .describe(
-      "What the quote means for the point, in plain words, e.g. 'Counts from the day of the damage'. Same form for every source.",
+      "What the quote means for the point, in plain words, e.g. 'Counts from the day of the damage'. Same form for every source. At most 10 words.",
     ),
 })
 
@@ -63,12 +63,12 @@ export const sourceComparisonSchema = z
     title: z
       .string()
       .max(60)
-      .describe("The point they disagree on, e.g. 'When the 30 days start'."),
+      .describe("The point they disagree on, in at most 6 words, e.g. 'When the 30 days start'."),
     summary: z
       .string()
       .max(60)
       .optional()
-      .describe("One line under the title, only if the title needs it."),
+      .describe("One line under the title, only if the title needs it. At most 6 words."),
     sources: z
       .array(comparedSourceSchema)
       .min(2)
@@ -76,10 +76,10 @@ export const sourceComparisonSchema = z
       .describe("DATA-BOUND. 2 or 3 sources you retrieved."),
     effect: z
       .string()
-      .max(120)
+      .max(240)
       .optional()
       .describe(
-        "What the disagreement changes in the case at hand, e.g. 'Leah's claim is late by the manual and on time by the handbook.' Leave it out if you don't know.",
+        "What the disagreement changes in the case at hand, e.g. 'Leah's claim is late by the manual and on time by the handbook.' Leave it out if you don't know. At most 20 words.",
       ),
   })
   .superRefine((v, ctx) => {
